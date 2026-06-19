@@ -1,0 +1,30 @@
+# Fichiers compilés kernel
+*.ko
+*.o
+*.mod
+*.mod.c
+*.mod.o
+*.symvers
+*.order
+.tmp_versions/
+modules.builtin
+modules.builtin.modinfo
+
+# Fichiers compilés userspace
+userspace/bme280_reader
+
+# Device Tree compilé
+*.dtbo
+
+# Yocto build directory
+build/
+tmp/
+cache/
+downloads/
+
+# VSCode
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db

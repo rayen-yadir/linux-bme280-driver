@@ -1,0 +1,14 @@
+[Unit]
+Description=Chargement du module kernel BME280
+Before=bme280-monitor.service
+DefaultDependencies=no
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/insmod /lib/modules/%v/extra/bme280_driver.ko
+ExecStop=/sbin/rmmod bme280_driver
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

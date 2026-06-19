@@ -1,0 +1,14 @@
+[Unit]
+Description=Service de monitoring du capteur BME280 via driver kernel
+After=multi-user.target
+Requires=bme280-driver-load.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/bme280_reader
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
